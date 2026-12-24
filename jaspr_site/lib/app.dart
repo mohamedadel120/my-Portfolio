@@ -10,6 +10,8 @@ import 'components/project_view.dart';
 import 'constants/site_design.dart';
 import 'constants/theme_direction.dart';
 import 'd/d_pages.dart';
+import 'm/m_pages.dart';
+import 'data/contact_repository.dart';
 import 'data/profile_repository.dart';
 import 'pages/project_case_study.dart';
 import 'sections/projects_section.dart';
@@ -36,6 +38,7 @@ class App extends AsyncStatelessComponent {
     // has a real link instead of the placeholder href="#" it shipped with.
     final hero = await fetchHeroData();
 
+    if (isDesignM) return _designM(hero.cvUrl);
     if (isDesignD) return _designD(hero.cvUrl);
 
     // One case study page per project, at a fixed address each: a static
@@ -122,6 +125,38 @@ class App extends AsyncStatelessComponent {
               ),
             ),
           Route(path: '/contact', title: 'Contact - Mohamed Adel, Flutter Developer', builder: (context, state) => page(const DSection(DSectionPage.contact), 'contact')),
+        ],
+      ),
+    ]);
+  }
+
+  /// Design M: the same addresses again, with its own pages (lib/m/).
+  Future<Component> _designM(String cvUrl) async {
+    final projects = await fetchMProjects();
+    final contact = await fetchContactData();
+    final count = projects.length;
+    Component page(Component content, [String? current]) => mShell(cvUrl: cvUrl, contact: contact, content: content, current: current);
+    return div(classes: 'app-shell', [
+      const VisitTracker(),
+      Router(
+        routes: [
+          Route(path: '/', title: 'Mohamed Adel - Flutter Developer Portfolio', builder: (context, state) => page(const MHome())),
+          Route(path: '/about', title: 'About - Mohamed Adel, Flutter Developer', builder: (context, state) => page(const MSection(MSectionPage.about), 'about')),
+          Route(path: '/projects', title: 'Projects - Mohamed Adel, Flutter Developer', builder: (context, state) => page(const MSection(MSectionPage.projects), 'projects')),
+          for (final (i, p) in projects.indexed)
+            Route(
+              path: '/projects/${p.slug}',
+              title: MCasePage.pageTitle(p),
+              builder: (context, state) => page(
+                MCasePage(
+                  project: p,
+                  previous: count > 1 ? projects[(i - 1 + count) % count] : null,
+                  next: count > 1 ? projects[(i + 1) % count] : null,
+                ),
+                'projects',
+              ),
+            ),
+          Route(path: '/contact', title: 'Contact - Mohamed Adel, Flutter Developer', builder: (context, state) => page(const MSection(MSectionPage.contact), 'contact')),
         ],
       ),
     ]);

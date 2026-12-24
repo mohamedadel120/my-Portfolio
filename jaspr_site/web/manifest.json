@@ -3,15 +3,12 @@
   "short_name": "Mohamed Adel",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#F6F5F1",
-  "theme_color": "#F6F5F1",
+  "background_color": "#62F5C2",
+  "theme_color": "#62F5C2",
   "description": "Mohamed Adel - Flutter Developer Portfolio. A modern, animated portfolio website showcasing mobile app development expertise, projects, and experience.",
   "orientation": "portrait-primary",
   "prefer_related_applications": false,
   "icons": [
-    { "src": "icons/Icon-192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "icons/Icon-512.png", "sizes": "512x512", "type": "image/png" },
-    { "src": "icons/Icon-maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
-    { "src": "icons/Icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    { "src": "m/favicon.png", "sizes": "192x192", "type": "image/png" }
   ]
 }

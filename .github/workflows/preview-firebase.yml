@@ -32,7 +32,9 @@ jobs:
       - name: Setup Dart 🛠️
         uses: dart-lang/setup-dart@v1
         with:
-          sdk: stable
+          # Pinned: the locked packages need Dart below 3.13, so "stable" broke
+          # every deploy once 3.13 came out. Raise it together with them.
+          sdk: 3.12.2
 
       - name: Activate Jaspr CLI 📦
         # Same pinned version as the production deploy.
@@ -49,6 +51,11 @@ jobs:
       - name: Test 🧪
         working-directory: jaspr_site
         run: dart test
+
+      # The admin (/admin/) previews projects with the site's own page code.
+      - name: Compile the admin preview
+        working-directory: jaspr_site
+        run: dart compile js -O2 --no-source-maps -o web/admin/engine.js tool/admin_engine.dart
 
       - name: Build Jaspr site 🏗️
         working-directory: jaspr_site

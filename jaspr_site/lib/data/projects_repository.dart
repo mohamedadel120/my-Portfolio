@@ -4,6 +4,8 @@ import 'firestore_rest.dart';
 const _firestore = FirestoreRest('my-website-bf9e6');
 
 class ProjectItem {
+  /// The document's own id, only set by the admin (its key is `_id`).
+  final String? id;
   final String title;
   final String description;
   final List<String> tech;
@@ -50,7 +52,13 @@ class ProjectItem {
   /// title, developer and icon per store, for the store previews.
   final List<StoreListing> storeListings;
 
+  /// The case-study copy, cut-outs and colours the admin saves (Firestore
+  /// `story`), read by design M. Null until the project is saved there.
+  final Map<String, dynamic>? story;
+
   const ProjectItem({
+    this.id,
+    this.story,
     required this.title,
     required this.description,
     required this.tech,
@@ -82,6 +90,8 @@ class ProjectItem {
 
   factory ProjectItem.fromJson(Map<String, dynamic> json) {
     return ProjectItem(
+      id: _string(json['_id']),
+      story: json['story'] is Map ? Map<String, dynamic>.from(json['story'] as Map) : null,
       title: _string(json['title']) ?? '',
       description: _string(json['description']) ?? '',
       tech: _stringList(json['tech']) ?? const [],
@@ -162,7 +172,11 @@ class ShowcaseScreen {
   final String caption;
   final List<ScreenNote> notes;
 
-  const ShowcaseScreen({required this.url, required this.caption, this.notes = const []});
+  /// What the screen shows, for the case study's walkthrough. Null when it
+  /// was never written; empty when the owner cleared it.
+  final String? text;
+
+  const ShowcaseScreen({required this.url, required this.caption, this.notes = const [], this.text});
 
   static ShowcaseScreen? fromJson(Object? raw) {
     if (raw is! Map) return null;
@@ -171,6 +185,7 @@ class ShowcaseScreen {
     return ShowcaseScreen(
       url: url,
       caption: _nonBlank(raw['caption']) ?? 'Screen',
+      text: _string(raw['text'])?.trim(),
       notes: [
         if (raw['notes'] case final List list)
           for (final n in list)
@@ -280,9 +295,13 @@ List<ProjectItem> parseProjects(List<Map<String, dynamic>> docs) {
   return featuredFirst([for (final (_, p) in indexed) p]);
 }
 
+/// Projects the owner has not published yet (Firestore `draft`) stay off the
+/// site.
+List<Map<String, dynamic>> published(List<Map<String, dynamic>> docs) => [for (final d in docs) if (!parseFlag(d['draft'])) d];
+
 Future<List<ProjectItem>> fetchProjects() async {
   final docs = await _firestore.getCollection('projects');
-  return parseProjects(docs);
+  return parseProjects(published(docs));
 }
 
 /// Facts the proof strip may show. Every field is derived from data the owner

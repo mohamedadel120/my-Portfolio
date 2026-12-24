@@ -16,7 +16,7 @@ class FirestoreRest {
 
   Future<List<Map<String, dynamic>>> getCollection(String collection) async {
     final url = Uri.parse(
-      'https://firestore.googleapis.com/v1/projects/$projectId/databases/(default)/documents/$collection',
+      'https://firestore.googleapis.com/v1/projects/$projectId/databases/(default)/documents/$collection?pageSize=300',
     );
     final response = await http.get(url);
     if (response.statusCode != 200) {

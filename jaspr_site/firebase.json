@@ -2,7 +2,7 @@
   "hosting": {
     "site": "muhammed-adel",
     "public": "build/jaspr",
-    "ignore": ["firebase.json", "**/.*", "**/node_modules/**"],
+    "ignore": ["firebase.json", "**/.*", "**/node_modules/**", "assets/videos/drugza_demo.mp4"],
     "headers": [
       {
         "source": "**/*.@(png|webp|jpg|jpeg|svg|ico|ttf|otf|mp4)",
