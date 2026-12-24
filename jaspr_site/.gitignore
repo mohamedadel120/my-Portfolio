@@ -35,3 +35,7 @@ migrate_working_dir/
 # Flutter related
 .flutter-plugins
 .flutter-plugins-dependencies
+
+# Compiled from tool/admin_engine.dart before each build.
+/web/admin/engine.js
+/web/admin/engine.js.deps

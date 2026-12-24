@@ -43,6 +43,11 @@ jobs:
         working-directory: jaspr_site
         run: dart pub get
 
+      # The admin (/admin/) previews projects with the site's own page code.
+      - name: Compile the admin preview
+        working-directory: jaspr_site
+        run: dart compile js -O2 --no-source-maps -o web/admin/engine.js tool/admin_engine.dart
+
       - name: Build Jaspr site 🏗️
         working-directory: jaspr_site
         run: dart pub global run jaspr_cli:jaspr build --sitemap-domain=https://muhammed-adel.web.app

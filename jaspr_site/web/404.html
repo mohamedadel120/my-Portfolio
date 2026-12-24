@@ -4,43 +4,23 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="robots" content="noindex" />
-    <meta name="theme-color" content="#F6F5F1" />
+    <meta name="theme-color" content="#62F5C2" />
     <title>Page not found - Mohamed Adel</title>
-    <link href="/favicon.png" rel="icon" type="image/png" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..600&display=swap" rel="stylesheet" />
+    <link href="/m/favicon.png" rel="icon" type="image/png" />
+    <link href="/m/m.css" rel="stylesheet" />
     <style>
-      /* Same look as the site (direction c): warm off-white, ink, deep teal. */
-      html, body { margin: 0; min-height: 100vh; background: #f6f5f1; color: #16171a; }
-      body { display: flex; align-items: center; justify-content: center; -webkit-font-smoothing: antialiased; }
-      main {
-        display: flex; flex-direction: column; align-items: center; justify-content: center;
-        gap: 1.25rem; padding: 1.25rem; box-sizing: border-box; text-align: center;
-        font-family: "Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
-      }
-      img { width: 72px; height: 72px; }
-      .code { margin: 0; font-family: "Geist Mono", ui-monospace, monospace; font-size: 0.85rem; letter-spacing: 0.12em; color: rgba(22, 23, 26, 0.62); }
-      h1 { margin: 0; font-size: clamp(2rem, 6vw, 3.25rem); font-weight: 600; letter-spacing: -0.035em; line-height: 1.05; }
-      p { margin: 0; color: rgba(22, 23, 26, 0.72); max-width: 30rem; line-height: 1.6; }
-      a.home {
-        display: inline-flex; align-items: center; min-height: 3rem; padding: 0 1.4rem; margin-top: 0.5rem;
-        background: #16171a; color: #f6f5f1; font-weight: 600; text-decoration: none; border-radius: 999px;
-        transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1), background-color 160ms ease;
-      }
-      a.home:active { transform: scale(0.97); }
-      a.home:focus-visible { outline: 2px solid #155e75; outline-offset: 3px; }
-      @media (hover: hover) and (pointer: fine) { a.home:hover { background: #155e75; } }
-      @media (prefers-reduced-motion: reduce) { a.home { transition: none; } }
+      .lost { --c: var(--mint); min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding: 64px var(--m); background: url(/m/img/crumple.webp) center/1000px, var(--c); background-blend-mode: soft-light; box-sizing: border-box; }
+      .lost h1 { font-size: clamp(38px, 8vw, 120px); line-height: 1; margin: 48px 0 32px; }
+      .lost h1 .strip { display: table; }
+      .lost .s3 { --s: var(--cream); color: var(--petrol); margin-left: .4em; }
     </style>
   </head>
   <body>
-    <main>
-      <img src="/images/logo1.png" alt="Mohamed Adel" />
-      <p class="code">404</p>
-      <h1>This page doesn't exist.</h1>
-      <p>It may have moved, or the link has a typo. The apps are all on the home page.</p>
-      <a class="home" href="/">Back to the portfolio</a>
+    <main class="lost">
+      <a class="brand" href="/"><img src="/m/img/Logo-Petrol-trace.svg" alt="Mohamed Adel" width="254" height="78" /></a>
+      <h1><span class="strip s1"><span>This page</span></span> <span class="strip s3"><span>got torn out.</span></span></h1>
+      <p class="lead">It may have moved, or the link has a typo. The apps are all on the home page.</p>
+      <p class="acts"><a class="btn dark" href="/">Back to the portfolio</a></p>
     </main>
   </body>
 </html>
