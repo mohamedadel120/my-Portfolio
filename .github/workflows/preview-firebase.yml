@@ -32,7 +32,9 @@ jobs:
       - name: Setup Dart 🛠️
         uses: dart-lang/setup-dart@v1
         with:
-          sdk: stable
+          # Pinned: the locked packages need Dart below 3.13, so "stable" broke
+          # every deploy once 3.13 came out. Raise it together with them.
+          sdk: 3.12.2
 
       - name: Activate Jaspr CLI 📦
         # Same pinned version as the production deploy.
